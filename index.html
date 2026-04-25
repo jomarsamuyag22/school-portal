@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DepEd School Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+
+    header {
+      background: #004080;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #0066cc;
+    }
+
+    nav button {
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    nav button:hover {
+      background: #005bb5;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    input, select {
+      padding: 10px;
+      width: 100%;
+      margin: 5px 0;
+    }
+
+    button.primary {
+      background: #004080;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📚 DepEd School Portal</h1>
+  <p>K-12 & MATATAG Aligned System</p>
+</header>
+
+<nav>
+  <button onclick="showPage('login')">Login</button>
+  <button onclick="showPage('admin')">Admin</button>
+  <button onclick="showPage('teacher')">Teacher</button>
+  <button onclick="showPage('student')">Student</button>
+</nav>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <div id="login" class="card">
+    <h2>Login</h2>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <select>
+      <option>Admin</option>
+      <option>Teacher</option>
+      <option>Student</option>
+    </select>
+    <button class="primary">Login</button>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="admin" class="card hidden">
+    <h2>Admin Dashboard</h2>
+    <p>Manage students, teachers, and curriculum.</p>
+
+    <h3>Add Student</h3>
+    <input type="text" placeholder="Student Name">
+    <input type="text" placeholder="Grade Level">
+    <button class="primary">Add</button>
+
+    <h3>Reports</h3>
+    <p>Generate SF1, SF2, SF9, SF10 (Coming Soon)</p>
+  </div>
+
+  <!-- TEACHER -->
+  <div id="teacher" class="card hidden">
+    <h2>Teacher Dashboard</h2>
+
+    <h3>Class Record</h3>
+    <input type="text" placeholder="Student Name">
+    <input type="number" placeholder="Written Works">
+    <input type="number" placeholder="Performance Task">
+    <input type="number" placeholder="Quarterly Assessment">
+
+    <button class="primary" onclick="computeGrade()">Compute Grade</button>
+    <p id="gradeOutput"></p>
+
+    <h3>Attendance</h3>
+    <input type="text" placeholder="Student Name">
+    <select>
+      <option>Present</option>
+      <option>Absent</option>
+    </select>
+    <button class="primary">Record</button>
+  </div>
+
+  <!-- STUDENT -->
+  <div id="student" class="card hidden">
+    <h2>Student Dashboard</h2>
+
+    <h3>My Grades</h3>
+    <p>Quarter 1: 89</p>
+    <p>Quarter 2: 91</p>
+
+    <h3>Attendance</h3>
+    <p>Present: 20 days</p>
+    <p>Absent: 2 days</p>
+
+    <h3>Announcements</h3>
+    <p>📢 No classes tomorrow due to weather.</p>
+  </div>
+
+</div>
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+    document.getElementById(page).classList.remove('hidden');
+  }
+
+  function computeGrade() {
+    let ww = document.querySelectorAll('#teacher input')[1].value;
+    let pt = document.querySelectorAll('#teacher input')[2].value;
+    let qa = document.querySelectorAll('#teacher input')[3].value;
+
+    // DepEd sample weights (can adjust)
+    let grade = (ww * 0.3) + (pt * 0.5) + (qa * 0.2);
+
+    document.getElementById("gradeOutput").innerText =
+      "Final Grade: " + grade.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
